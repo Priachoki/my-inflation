@@ -4,7 +4,7 @@ import pandas as pd
 
 # CSO table CPM01 = Consumer Price Index by spending category, every month
 URL = ("https://ws.cso.ie/public/api.restful/"
-       "PxStat.Data.Cube_API.ReadDataset/CPM01/CSV/1.0/en")
+       "PxStat.Data.Cube_API.ReadDataset/CPM20/CSV/1.0/en")
 
 # Download the data straight into a table (a pandas "DataFrame")
 df = pd.read_csv(URL)
