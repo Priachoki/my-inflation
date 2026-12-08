@@ -20,22 +20,23 @@ def personal_inflation(spending):
     return sum(contributions.values()), contributions
 
 
-# Example: a student renting in Dublin (euros per month)
-example = {
-    "Housing, water, electricity, gas and other fuels": 900,
-    "Food and non-alcoholic beverages": 300,
-    "Transport": 150,
-    "Restaurants and accommodation services": 100,
-    "Recreation, sport and culture": 80,
-    "Clothing and footwear": 60,
-    "Information and communication": 50,
-}
+if __name__ == "__main__":
+    # Example: only runs when you type "python calculate.py"
+    example = {
+        "Housing, water, electricity, gas and other fuels": 900,
+        "Food and non-alcoholic beverages": 300,
+        "Transport": 150,
+        "Restaurants and accommodation services": 100,
+        "Recreation, sport and culture": 80,
+        "Clothing and footwear": 60,
+        "Information and communication": 50,
+    }
 
-rate, contributions = personal_inflation(example)
+    rate, contributions = personal_inflation(example)
 
-print(f"Month: {latest_month}")
-print(f"National inflation: {national_rate:.1f}%")
-print(f"Your inflation:     {rate:.1f}%")
-print("\nWhat's driving it (percentage points):")
-for category, points in sorted(contributions.items(), key=lambda x: -x[1]):
-    print(f"  {category:55s} {points:5.2f}")
+    print(f"Month: {latest_month}")
+    print(f"National inflation: {national_rate:.1f}%")
+    print(f"Your inflation:     {rate:.1f}%")
+    print("\nWhat's driving it (percentage points):")
+    for category, points in sorted(contributions.items(), key=lambda x: -x[1]):
+        print(f"  {category:55s} {points:5.2f}")
