@@ -1,6 +1,7 @@
 """The web app: enter your spending, see your personal inflation."""
 import pandas as pd
 import streamlit as st
+import altair as alt
 
 from calculate import personal_inflation, category_rates, national_rate, latest_month
 
@@ -30,4 +31,13 @@ else:
     st.subheader("What's driving your inflation")
     drivers = pd.Series(contributions)
     drivers = drivers[drivers != 0].sort_values(ascending=False)
-    st.bar_chart(drivers, horizontal=True)
+    chart_data = drivers.reset_index()
+    chart_data.columns = ["Category", "Points"]
+
+    chart = alt.Chart(chart_data).mark_bar().encode(
+        x=alt.X("Points:Q", title="Percentage points added to your inflation"),
+        y=alt.Y("Category:N", sort="-x", title=None,
+                axis=alt.Axis(labelLimit=400)),          # show full names
+        tooltip=["Category", alt.Tooltip("Points:Q", format=".2f")],
+    )
+    st.altair_chart(chart)
